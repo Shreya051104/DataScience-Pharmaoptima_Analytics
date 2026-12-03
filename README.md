@@ -1,31 +1,81 @@
-# PharmaOptima
+# PharmaOptima — Pharmaceutical Tracking & Analytics
 
-PharmaOptima is a React dashboard backed by a Flask API. It provides account registration and sign-in, private medicine and patient records, medicine expiry alerts, and analytics from the project-level `pharma_dataset.csv`.
+PharmaOptima is a student project that combines a React dashboard with a Flask API and SQLite storage. It is intended as a local demonstration of medicine inventory, patient-record workflows, and pharmaceutical dataset analytics.
 
-## Run locally
+## Project capabilities
 
-1. From the project root, install the Python packages used by the API:
+- Account registration and sign-in through the Flask API.
+- Medicine inventory records associated with the signed-in account.
+- Patient records associated with the account that created them.
+- Medicine expiry alerts for expired items and items expiring within 90 days.
+- Analytics based on the included `pharma_dataset.csv` dataset.
+- SQLite persistence through `pharma_app.db`.
 
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
+## Technology stack
 
-2. From the project root, start the API:
+| Area | Technology |
+| --- | --- |
+| Frontend | React, Vite |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Data | CSV |
+| Frontend tooling | npm |
 
-   ```powershell
-   python frontend/src/app.py
-   ```
+## Run locally on Windows
 
-3. In another terminal, start the frontend:
+### 1. Install backend dependencies
 
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
-   ```
+From the repository root:
 
-4. Open the local Vite URL, create an account, and sign in. The API creates `pharma_app.db` in the project root to store accounts, medicine inventory, and patient records.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-Set `FLASK_SECRET_KEY` to a long, private random value when running the API for longer than local development; otherwise sessions are invalidated when the API restarts. Set `PHARMA_DATABASE_PATH` to change the SQLite database location. Set `FLASK_COOKIE_SECURE=true` when the API is served over HTTPS.
+### 2. Start the Flask API
 
-Medicine expiry alerts include items that are already expired and items expiring within 90 days. Each account can access only the medicines and patient records it created. Passwords are stored as one-way hashes. Patient details are sensitive data: keep the database file access restricted and do not expose this development server directly to the public internet.
+From the repository root:
+
+```powershell
+python frontend/src/app.py
+```
+
+Keep this terminal running.
+
+### 3. Start the React frontend
+
+Open a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite in your browser.
+
+## Configuration and data safety
+
+- The API creates `pharma_app.db` in the project root for account, medicine, and patient records.
+- Set `FLASK_SECRET_KEY` to a long, random, private value for persistent sessions.
+- Set `PHARMA_DATABASE_PATH` to use a different SQLite database location.
+- Set `FLASK_COOKIE_SECURE=true` when serving the API over HTTPS.
+- The database may contain sensitive patient information. Do not commit real patient data, share database backups publicly, or expose the development server to the public internet.
+
+## Repository contents
+
+- `frontend/` — React/Vite user interface and Flask application source.
+- `pharma_dataset.csv` — dataset used by the analytics features.
+- `pharma_app.db` — local SQLite database file; use synthetic/demo records only.
+- `requirements.txt` — Python dependencies.
+
+## Author
+
+**Shreya Tripathi**
+
+- GitHub: [@Shreya051104](https://github.com/Shreya051104)
+- LinkedIn: [Shreya Tripathi](https://www.linkedin.com/in/shreya-tripathi-570468358)
+- Portfolio: [shreya-tripathi.vercel.app](https://shreya-tripathi.vercel.app)
+
+---
+
+This repository is an academic/demo application. Review authentication, authorization, data retention, and deployment security before using it with real patient information.

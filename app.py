@@ -13,7 +13,7 @@ from flask import Flask, jsonify, request, session
 from flask_cors import CORS
 from werkzeug.security import check_password_hash, generate_password_hash
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parent
 DATASET_PATH = BASE_DIR / "pharma_dataset.csv"
 DATABASE_PATH = Path(os.environ.get("PHARMA_DATABASE_PATH", BASE_DIR / "pharma_app.db"))
 
